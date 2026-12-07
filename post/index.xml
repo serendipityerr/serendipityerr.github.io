@@ -127,11 +127,157 @@ $$&lt;p&gt;其中 $\lambda_{\mathrm{reg}}=0.25$ 作为默认设置。实际网�
 $$
 z\sim\mathcal N(0,I),\ x=G_\theta(z).
 $$&lt;p&gt;Teacher 生成模型和 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$ 都不再参与生成。整个方法的难点主要留在训练阶段，部署后的核心生成过程则被压缩成一次 Student 生成模型的调用。&lt;/p&gt;
-&lt;h2 id=&#34;参考文献-reference&#34;&gt;参考文献 Reference
+&lt;h2 id=&#34;dmd2&#34;&gt;DMD2
+&lt;/h2&gt;&lt;p&gt;前面介绍的 DMD 已经能够把多步扩散模型蒸馏成一个单步 Student 生成模型。它的核心思想是：不要求 Student 逐样本复现 Teacher 的生成结果，而是通过两个 score 函数的差来近似分布之间的 KL 散度的梯度来指导，让 Student 的整体生成分布接近目标分布。&lt;/p&gt;
+&lt;p&gt;但回顾 DMD 的最终训练目标：&lt;/p&gt;
+$$
+\mathcal{L} _\theta = D _{\mathrm{KL}} + \lambda _{\mathrm{reg}} \mathcal{L} _{\mathrm{reg}}, 
+$$&lt;p&gt;我们会发现一个问题：虽然分布匹配目标放松了逐样本对应的要求，但为了稳定训练，DMD 又引入了基于 Teacher 噪声—图像配对的回归损失：&lt;/p&gt;
+$$
+\mathcal{L} _{\mathrm{reg}} = \mathbb{E} _{(z _{\mathrm{ref}},y _{\mathrm{ref}}) \sim \mathcal{D}} \left[ \ell(G _\theta(z _{\mathrm{ref}}),y _{\mathrm{ref}}) \right]. 
+$$&lt;p&gt;这意味着 Student 一方面被允许学习不同于 Teacher 的噪声到图像映射，另一方面又被回归目标拉回 Teacher 的具体输出。&lt;/p&gt;
+&lt;p&gt;而且，构建配对数据集 $\mathcal{D}$ 需要先让 Teacher 完整地运行多步采样生成。在 SDXL 这样的高分辨率模型上，这部分开销非常大。论文估算，生成一组配对大约需要 5 秒，覆盖 1200 万条提示词需要&lt;strong&gt;约 700 个 A100 GPU days&lt;/strong&gt;，相当夸张的 cost。&lt;/p&gt;
+&lt;p&gt;那么，一个自然的问题是：能不能把这个回归正则项去掉，真正通过分布匹配完成蒸馏？&lt;/p&gt;
+&lt;p&gt;这就是 DMD2（Improved Distribution Matching Distillation）首先要解决的问题。除此之外，DMD2 还进一步引入真实图像的 GAN （对抗生成网络） 监督，并将原本的单步 Student 扩展成少步生成模型。&lt;/p&gt;
+&lt;h3 id=&#34;去掉-regression-loss&#34;&gt;去掉 Regression Loss
+&lt;/h3&gt;&lt;p&gt;DMD2 希望保留 $\nabla _\theta D _{\mathrm{KL}}(p _{\mathrm{fake}}(x_t) \vert{} p _{\mathrm{real}}(x_t))$ 这个核心目标，但希望去掉 $\mathcal{L} _{\mathrm{reg}}$。这样训练时就不必反复要求“这个噪声应该生成 Teacher 对应的那张图”，也不必提前构建大规模噪声—图像配对数据集。但直接去掉回归项并不能正常解决问题。作者观察到，训练会发生明显震荡，在 ImageNet 上，直接移除回归损失后，FID 从 2.62 恶化到 3.48。为什么理论上合理的分布匹配梯度，在实际训练中会不稳定？&lt;/p&gt;
+&lt;h4 id=&#34;fake-score-needs-to-track-a-moving-distribution&#34;&gt;Fake Score Needs to Track a Moving Distribution
+&lt;/h4&gt;&lt;p&gt;前面的推导中，我们实际上假设了：&lt;/p&gt;
+$$
+s _{\mathrm{fake}}(x _t,t) \approx \nabla_{x _t}\log p _{\mathrm{fake},t}(x _t).
+$$&lt;p&gt;但这个 score 并不是直接已知的，而是由 fake 去噪器估计出来的：&lt;/p&gt;
+$$
+\hat s_{\mathrm{fake}}(x_t,t) = -\frac{x_t-\alpha_t\mu^{\mathrm{fake}}_\phi(x_t,t)} {\sigma_t^2}.
+$$&lt;p&gt;也就是说，fake 去噪器通过 Student 生成的图像进行训练，但是 Student 每更新一次，它的输出分布都在发生变化：&lt;/p&gt;
+$$
+\theta _k \rightarrow \theta _{k+1} \ \Rightarrow \  p _{\theta_k} \rightarrow p _{\theta _{k+1}}.
+$$&lt;p&gt;因此，fake 去噪器一直在追踪一个变化的分布。如果 Student 和 fake 去噪器各更新一步，fake 去噪器可能还没有充分拟合当前分布，Student 就已经开始生成新的分布了。假设 fake score 的估计误差为：&lt;/p&gt;
+$$
+\hat{s} _{\mathrm{fake}} = s _{\mathrm{fake}} + e _{\mathrm{fake}}, 
+$$&lt;p&gt;那么实际用于更新 Student 的梯度，就会包含：&lt;/p&gt;
+$$
+\Delta g = \mathbb{E} \left[ w_ t \alpha _t J _\theta^\top e _{\mathrm{fake}} \right].
+$$&lt;p&gt;也就是说，fake 去噪器没有跟上 Student，不只是一个独立的预测误差，它会直接改变 Student 的更新方向，进一步扰动生成分布。&lt;/p&gt;
+&lt;p&gt;DMD2 的解决办法很直接：让 fake 去噪器比 Student 更新得更频繁。&lt;/p&gt;
+$$
+\underbrace{ \phi \leftarrow \phi - \eta _\phi \nabla _\phi \mathcal{L} _\phi }_{K \text{ times}} \quad \longrightarrow \quad \underbrace{ \theta \leftarrow \theta - \eta _\theta g _{\mathrm{DMD}} } _{1\text{ times}}.
+$$&lt;p&gt;这就是 Two Time-scale Update Rule，简称 TTUR，它不要求 fake 去噪器每轮完全收敛，但是让 Student 的分布变化相对慢一些，使 fake 去噪器有更多机会跟上当前分布。&lt;/p&gt;
+&lt;p&gt;论文主要采用 $K=5$，SDv1.5 的实验采用 $K=10$，这个比例是经验选择。在 ImageNet 消融实验中，加入 TTUR 后，去掉回归损失的模型从 FID 3.48 恢复到 2.61，基本达到原始 DMD 的 2.62。这说明：原本由回归损失提供的训练稳定性，可以在这些实验设置下，通过更准确地追踪 fake score 来替代。&lt;/p&gt;
+&lt;h4 id=&#34;teacher-score-is-also-an-approximation&#34;&gt;Teacher Score Is also an Approximation
+&lt;/h4&gt;&lt;p&gt;TTUR 主要缓解了 fake score 的估计问题，但分布匹配中还有另一个 score：&lt;/p&gt;
+$$
+\hat{s} _{\mathrm{real}}(x _t,t) = -\frac{x _t - \alpha _t \mu^{\mathrm{base}}(x _t,t)} {\sigma _t^2}.
+$$&lt;p&gt;虽然它被称为 real score，但它仍然只是 Teacher 对目标分布 score 的近似。为了区分理想的真实数据分布和 Teacher 的近似，我们在这里把真实数据分布记为 $p _{\mathrm{data}}$，并写成：&lt;/p&gt;
+$$
+\hat{s} _{\mathrm{real}} = s _{\mathrm{data}} + e _{\mathrm{teacher}}.
+$$&lt;p&gt;Teacher 并不完美，因此 $e _{\mathrm{teacher}}$ 通常不为零。如果 Student 只接受 Teacher 的监督，那么即使训练很稳定，也可能继承 Teacher 的系统性偏差。&lt;/p&gt;
+&lt;p&gt;为了减弱这个误差，DMD2 引入了一个额外的监督来源：真实图像。这里使用生成对抗网络 GAN 的方式，是让判别器（discriminator）区分：&lt;/p&gt;
+$$
+x _{\mathrm{real}} \sim p _{\mathrm{data}}, \ x _{\mathrm{fake}} = G _\theta(z).
+$$&lt;p&gt;真实图像从数据集中抽取，假图像由 Student 生成。两者不需要逐张配对，也不需要给每个噪声 $z$ 寻找一张对应的真实图像。比如，某次抽到的真实图像是一辆汽车，Student 生成的是一只猫，它们仍然可以分别用于真假分类。判别器学习的是两种来源的图像具有哪些统计差异，而不是计算这只猫与这辆汽车之间的重建误差。&lt;/p&gt;
+&lt;p&gt;实际实现的时候，不需要引入一个额外的网络作为判别器，DMD2 的做法是在已有的 fake 去噪器中的 UNet 中间层上，增加一个真假分类头，复用它前面的编码特征。也就是说，Student 生成模型 $G _\theta$ 同时承担 GAN 中的生成器角色。&lt;/p&gt;
+&lt;p&gt;DMD2 在判别之前，还会对真实图像和生成图像进行前向加噪，让判别器在不同噪声等级上学习真实分布与 Student 分布的差异：&lt;/p&gt;
+$$
+\begin{aligned}
+    x _t^{\mathrm{real}} &amp;= \alpha _t x _{\mathrm{real}} + \sigma _t \varepsilon _{\mathrm{real}},\\ 
+    x _t^{\mathrm{fake}} &amp;=\alpha _t x _{\mathrm{fake}} + \sigma _t \varepsilon _{\mathrm{fake}}.
+\end{aligned}
+$$&lt;p&gt;为了明确区分判别器和生成器的更新，下面使用标准的非饱和 GAN 写法。令 $D_\psi(x_t,t)$ 表示判别为真实的概率，则判别器最小化：&lt;/p&gt;
+$$
+\mathcal{L} _D = -\mathbb{E} \left[\log D _\psi(x _t^{\mathrm{real}},t)\right] -\mathbb{E}\left[\log\left(1-D _\psi(x _t^{\mathrm{fake}},t)\right)\right].
+$$&lt;p&gt;训练判别器时，对 Student 输出停止梯度，只更新判别器相关参数。而 Student 生成模型在对抗训练中则最小化：&lt;/p&gt;
+$$
+\mathcal{L} _{G,\mathrm{GAN}} = -\mathbb{E} \left[ \log D _\psi(x _t^{\mathrm{fake}},t) \right].
+$$&lt;p&gt;此时固定判别器参数 $\psi$，但保留判别器输出对输入图像的梯度，使它能够传回 Student $G _\theta$。需要注意，fake 去噪任务的干净监督目标仍然是 Student 生成图像；真实图像通过 GAN 分类目标进入训练。&lt;/p&gt;
+&lt;p&gt;加入真实图像数据与 GAN 后，Student 的更新方向变成：&lt;/p&gt;
+$$
+g _\theta = g _{\mathrm{DMD}} + \lambda _{\mathrm{GAN}} \nabla _\theta \mathcal{L} _{G,\mathrm{GAN}}.
+$$&lt;p&gt;两条路径提供不同的信息：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;分布匹配路径通过 Teacher 提供生成知识和条件引导；&lt;/li&gt;
+&lt;li&gt;GAN 路径根据真实数据与 Student 输出的差异，提供额外的分布监督。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;例如，如果 Student 继承了 Teacher 的某种纹理偏差，而真实图像中不存在这种特征，判别器就有机会发现它，并推动 Student 改善。因此，GAN 并没有直接修正冻结 Teacher 的 score，而是缓解了 Teacher score 偏差对 Student 的影响。&lt;/p&gt;
+&lt;p&gt;结合前面去掉 Regression Loss 的设计，Student 既不必逐样本复现 Teacher，现在又能利用真实数据获得额外监督，因此有机会在某些指标上超过 Teacher 的特定采样结果。&lt;/p&gt;
+&lt;h3 id=&#34;multi-step-generator&#34;&gt;Multi-step Generator
+&lt;/h3&gt;&lt;p&gt;对于 ImageNet 和 SDv1.5，单步 Student 生成已经可以取得很好的结果。但在 SDXL 这样的高分辨率模型上，直接用一次网络计算完成从噪声到复杂图像的映射，仍然比较困难。所以 DMD2 考虑把 Student 生成扩展到同时支持多步生成。&lt;/p&gt;
+&lt;p&gt;如果这样的话，Student 生成模型 $G_\theta$ 还需要支持当前状态对应的时间 $t _i$ （不同于计算分布匹配损失时随机采样的噪声时间 $t$ ）的输入：&lt;/p&gt;
+$$
+\hat{x} _0^{(i)} = G _\theta(x _{t _i},t _i).
+$$&lt;p&gt;每一步先预测干净图像，再加噪到下一等级：&lt;/p&gt;
+$$
+x _{t _{i+1}} = \alpha _{t _{i+1}} \hat{x} _0^{(i)} + \sigma _{t _{i+1}} \varepsilon _i.
+$$&lt;p&gt;不断重复，最后一步输出作为最终图像：&lt;/p&gt;
+$$
+x _{\mathrm{out}} = G _\theta(x _{t _N},t _N).
+$$&lt;p&gt;论文中的四步生成模型采用固定时间序列：&lt;/p&gt;
+$$
+999 \rightarrow 749 \rightarrow 499 \rightarrow 249.
+$$&lt;p&gt;于是生成过程可以表示为：&lt;/p&gt;
+$$
+\begin{aligned}
+x _{999} &amp; \sim \mathcal{N}(0,I), \\ 
+\hat{x} _0^{(1)} &amp;= G _\theta(x _{999},999), \\ 
+x _{749} &amp;= \alpha _{749} \hat{x} _0^{(1)} + \sigma _{749} \varepsilon _1, \\ 
+\hat{x} _0^{(2)} &amp;= G _\theta(x _{749},749), \\ 
+&amp;\ \vdots\\ x _{\mathrm{out}} &amp;= G _\theta(x _{249},249). 
+\end{aligned}
+$$&lt;p&gt;虽然每一步都预测干净图像，但中间预测不一定已经足够好。重新加噪后再去噪，让模型有机会通过后续计算继续改善结构和细节。这里仍然没有要求 Student 的每一段采样轨迹与 Teacher 一一对应，监督依然来自分布匹配和 GAN。&lt;/p&gt;
+&lt;h4 id=&#34;traininginference-mismatch&#34;&gt;Training–Inference Mismatch
+&lt;/h4&gt;&lt;p&gt;扩展为多步之后，还有一个问题：训练时应该给 Student 什么输入？&lt;/p&gt;
+&lt;p&gt;一种常见方式是，给真实图像加噪：&lt;/p&gt;
+$$
+x _{t _i}^{\mathrm{train}} = \alpha _{t _i} x _{\mathrm{real}} + \sigma _{t _i} \varepsilon.
+$$&lt;p&gt;然后让 Student 根据这个输入预测干净图像。但推理时，除了第一步从纯噪声开始，后续输入都来自 Student 自己的上一步预测：&lt;/p&gt;
+$$
+x _{\tau _i}^{\mathrm{inference}} = \alpha _{\tau _i} \hat{x} _0^{(i-1)} + \sigma _{\tau _i} \varepsilon.
+$$&lt;p&gt;如果 Student 自身的预测存在误差，那么训练输入与推理输入就来自不同的分布：&lt;/p&gt;
+$$
+p _{\mathrm{train}}(x _{t _i}) \neq p _{\mathrm{inference}}(x _{t _i}).
+$$&lt;p&gt;例如，训练时输入总是加噪后的自然图像，推理时输入却可能包含 Student 上一步产生的结构错误或纹理伪影。Student 不一定学会了如何处理这些自身产生的误差。那么有什么办法解决呢？&lt;/p&gt;
+&lt;p&gt;DMD2 的做法是 &lt;strong&gt;backward simulation&lt;/strong&gt;：训练时也让 Student 从初始噪声开始，运行前面的若干步采样，构造当前时间步的输入。例如，要训练 $t _i = 499$ 的生成步骤，就先模拟：&lt;/p&gt;
+$$
+x _{999} \rightarrow \hat{x} _0^{(1)} \rightarrow x _{749} \rightarrow \hat{x} _0^{(2)} \rightarrow x _{499}.
+$$&lt;p&gt;然后计算：&lt;/p&gt;
+$$
+\hat{x} _0^{(3)} = G _\theta (x _{499},499),
+$$&lt;p&gt;再对当前输出施加分布匹配和 GAN 监督。通过模拟 Student 自身的生成过程，获得更贴近实际推理的中间输入。&lt;/p&gt;
+&lt;h3 id=&#34;training-algorithm-1&#34;&gt;Training Algorithm
+&lt;/h3&gt;&lt;p&gt;现在可以把 DMD2 的主要训练过程组合起来。以下描述的是启用全部目标后的概念流程；论文中的部分模型还采用先关闭 GAN、后启用 GAN 的分阶段训练。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;采样噪声和生成条件，通过 Student 得到生成图像。对于多步模型，使用 backward simulation 构造需要训练的中间输入。&lt;/li&gt;
+&lt;li&gt;对 Student 生成的图像停止梯度，用它作为干净目标，训练 fake 去噪器。&lt;/li&gt;
+&lt;li&gt;从数据集中抽取真实图像，将真实图像和停止梯度的生成图像分别加噪，训练 GAN 判别器分支。&lt;/li&gt;
+&lt;li&gt;多次更新 fake 模型及相关判别器分支，让其更充分地适应当前 Student 分布。&lt;/li&gt;
+&lt;li&gt;为 Student 更新构造生成结果，将其加噪后分别输入冻结的 Teacher 和当前 fake 去噪器，计算分布匹配梯度。&lt;/li&gt;
+&lt;li&gt;计算生成结果的 GAN 损失，将其梯度与分布匹配梯度相加，更新一次 Student。&lt;/li&gt;
+&lt;li&gt;重复以上过程。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Student 的主要更新目标可以概括为：&lt;/p&gt;
+$$
+\mathcal{L} _\theta = D _{\mathrm{KL}} + \lambda _{\mathrm{GAN}} \mathcal{L} _{G,\mathrm{GAN}}.
+$$&lt;p&gt;其中分布匹配项通过 score 差提供近似梯度，GAN 项通过自动微分获得梯度。&lt;/p&gt;
+&lt;p&gt;还有一点是：论文中的 SDXL 单步模型仍然使用了 1 万组 噪声—图像 pair 进行短暂回归预训练，并采用 timestep shift 处理块状伪影。SDXL 四步模型和其他骨干不需要这项回归初始化。因此，DMD2 摆脱的是对大规模配对回归训练的依赖，而不是所有都完全不使用配对数据。&lt;/p&gt;
+&lt;h3 id=&#34;sampling--inference-algorithm-1&#34;&gt;Sampling / Inference Algorithm
+&lt;/h3&gt;&lt;p&gt;训练完成后，老样子，Teacher、fake 去噪器和 GAN 判别分支都不再参与生成。对于单步模型，还是采样一个随机噪声然后输入 Student 网络得到结果即可：&lt;/p&gt;
+$$
+z \sim \mathcal{N}(0,I), \qquad x _{\mathrm{out}} = G _\theta(z).
+$$&lt;p&gt;DMD2 相比 DMD 多了多步生成的功能，按照训练时固定的时间序列，交替执行 Student 去噪预测和重新加噪，在最后一步直接输出干净图像：&lt;/p&gt;
+$$
+\begin{aligned}
+x _{999} &amp;\sim \mathcal N(0,I),\\ 
+\hat{x} _0^{(1)} &amp;= G _\theta(x _{999},999),\\ 
+x _{749} &amp;= \alpha _{749} \hat{x} _0^{(1)} + \sigma _{749} \varepsilon _1,\\ 
+\hat{x} _0^{(2)} &amp;= G _\theta(x _{749},749),\\ 
+&amp;\ \vdots\\ 
+x _{\mathrm{out}} &amp;= G _\theta(x _{249},249).
+\end{aligned}
+$$&lt;h2 id=&#34;参考文献-reference&#34;&gt;参考文献 Reference
 &lt;/h2&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;One-step Diffusion with Distribution Matching Distillation (DMD).&lt;/strong&gt; [&lt;a class=&#34;link&#34; href=&#34;https://arxiv.org/pdf/2311.18828&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;pdf&lt;/a&gt;]&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Improved Distribution Matching Distillation for Fast Image Synthesis (DMD2).&lt;/strong&gt; [&lt;a class=&#34;link&#34; href=&#34;[2405.14867]%28https://arxiv.org/pdf/2405.14867%29&#34; &gt;pdf&lt;/a&gt;]&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Improved Distribution Matching Distillation for Fast Image Synthesis (DMD2).&lt;/strong&gt; [&lt;a class=&#34;link&#34; href=&#34;https://arxiv.org/pdf/2405.14867&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;pdf&lt;/a&gt;]&lt;/li&gt;
 &lt;/ol&gt;
 </description>
         </item>
