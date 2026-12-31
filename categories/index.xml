@@ -6,7 +6,15 @@
         <description>Recent content in Categories on Serendipity&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Mon, 23 Nov 2026 23:43:01 +0800</lastBuildDate><atom:link href="https://serendipityerr.github.io/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 31 Dec 2026 20:27:00 +0800</lastBuildDate><atom:link href="https://serendipityerr.github.io/categories/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Year in Review</title>
+        <link>https://serendipityerr.github.io/categories/year-in-review/</link>
+        <pubDate>Thu, 31 Dec 2026 20:27:00 +0800</pubDate>
+        
+        <guid>https://serendipityerr.github.io/categories/year-in-review/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>Study Notes</title>
         <link>https://serendipityerr.github.io/categories/study-notes/</link>
         <pubDate>Mon, 23 Nov 2026 23:43:01 +0800</pubDate>
@@ -20,14 +28,6 @@
         <pubDate>Thu, 27 Aug 2026 00:46:35 +0800</pubDate>
         
         <guid>https://serendipityerr.github.io/categories/coding-knowledge/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Year in Review</title>
-        <link>https://serendipityerr.github.io/categories/year-in-review/</link>
-        <pubDate>Mon, 16 Feb 2026 11:12:04 +0800</pubDate>
-        
-        <guid>https://serendipityerr.github.io/categories/year-in-review/</guid>
         <description></description>
         </item>
         <item>

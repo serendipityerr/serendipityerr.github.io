@@ -6,7 +6,114 @@
         <description>Recent content in Posts on Serendipity&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Mon, 23 Nov 2026 23:43:01 +0800</lastBuildDate><atom:link href="https://serendipityerr.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 31 Dec 2026 20:27:00 +0800</lastBuildDate><atom:link href="https://serendipityerr.github.io/post/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>The Summary of 2026</title>
+        <link>https://serendipityerr.github.io/p/the-summary-of-2026/</link>
+        <pubDate>Thu, 31 Dec 2026 20:27:00 +0800</pubDate>
+        
+        <guid>https://serendipityerr.github.io/p/the-summary-of-2026/</guid>
+        <description>&lt;h2 id=&#34;一些25年的前言&#34;&gt;一些25年的前言
+&lt;/h2&gt;&lt;p&gt;2025是完全科研的第一年，是首次闯入AI顶会的上半年以及吃到花式Reject (NeurIPS+ICLR+CVPR) 的下半年，但是故事总要继续&amp;hellip;&lt;/p&gt;
+&lt;h2 id=&#34;研一下--暑假&#34;&gt;研一下 &amp;amp; 暑假
+&lt;/h2&gt;&lt;p&gt;2月过完年后趁还没开学的空档期，去了HongKong，和水龟龟逛了HKUST，非常喜欢HongKong的一切，“还会再见的”。还和高中的足球搭子们相约老球场边踢边聊高中的各种趣事，又幸运地申请并当上了本科数值最优化的TA，也是圆了本科时候的一个小梦想。&lt;/p&gt;
+&lt;p&gt;3月参加了上海半马的志愿者，时隔4年又是凌晨2点起床却是异常的精神，在终点处的补给站有了更多认识的同学们。第一次收到顶会（NeurIPS）发的邮件审稿邀请，本来都高高兴兴地接受了，但是NeurIPS 2026发出了额外的制裁名单，搞起了国籍歧视，虽然滑轨了，但是后来还是选择了拒绝审稿。&lt;/p&gt;
+&lt;p&gt;更重要的是，ICLR 26转投ICML 26的两篇文章（&lt;a class=&#34;link&#34; href=&#34;https://arxiv.org/pdf/2509.24531&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Diffusion Bridge or Flow Matching&lt;/a&gt; &amp;amp; &lt;a class=&#34;link&#34; href=&#34;https://arxiv.org/pdf/2512.07212&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;BridgePolicy&lt;/a&gt;）出分了，emmmmm，分数很一般，两个3344（今年的ICML满分6，3是Borderline reject，4是Borderline accept），确实是比ICLR的时候好了&amp;hellip;一点点，但是对这个出分还是很失望的，因为这个初始分大概率意味着Reject，已经有种被审判的感觉了。Rebuttal第一天早上起来的时候，猛然发现其中一个reviewer发现了我提出的theorem中证明的致命问题，吓的一身冷汗，手中的水笔已经握不住了，如果因为这个错误导致的conclusion错误，我觉得我是很对不起kz的。试图让自己冷静下来，重新沉浸到paper中理清思路，非常幸运的是，换了个方式重新证明出了结论，长叹一口气。rebuttal的一周是非常玉玉的，在备忘录中写下了“为什么自己思考问题不能再全面一点，这样是不是就能开分再高一点呢&amp;hellip;总是怀疑自己推的公式是不是正确的，很少能有很好的心态面对&amp;hellip;完全没有能够独立lead一个project的能力”，不断的reject让我很&amp;hellip;浮躁?心态失衡的源头是因为不想再失败了。大家都encourage我，kz说我们实验的结果都很合理不会有问题的；水龟龟说要有一颗不断进取的心然后去努力学习，科研的过程碰壁给出错误结果都很正常；Dorisgua同学说不要给自己太大压力&amp;hellip;（会的会的）。瑞幸和David Tao做了联名，拿到了很喜欢的《蝴蝶》的挂件，“每次一见到你，像雨过天晴”。&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/sakura.png&#34;
+    alt=&#34;4月的樱花&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;4月的樱花&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;4月的张江开满了樱花，特别是学校理发店旁边的那棵，那是花瓣飘来的方向。Rebuttal进入了第二阶段，突然间的熬出头了，两篇文章的4个3分居然全部在ddl前涨分到4分了，变成了全部正分，红豆泥阿里嘎多所有reviewer的认可😭，真的救活了这个小男孩。学校对面的绿地以新启汇的模样重生了，带来了很多新的餐厅，每天都可以换口味，复川小食堂真的开到了学校门口，满足了Dorisgua同学本科时候的愿望~&lt;/p&gt;
+&lt;p&gt;5月，熬到了1号的凌晨2点，在宿舍里刷着手机等着ICML的结果，放榜是按顺序来的，慢慢地就刷到了2篇文章的Accept结果，因为不像去年那么稳稳的4个accept，所以看到这个结果还是非常兴奋的，其中AC对BridgePolicy的meta review给出了“It may be useful tp at least some fraction of the ICML community”，笑的有点睡不着，但是真的很幸运吧，毕竟最近也是越来越多出现全正分被Reject的paper了。ICLR发的芽在ICML结了果，最好的结局，两个奇迹，何时葡萄先熟透，Seoul lets gooooooooooo！&lt;/p&gt;
+&lt;p&gt;劳动节的假期除了沉浸在ICML的喜悦中，还在搞期刊的major revision，跑实验的时候很痛苦，经常分不清自己的人格，到底是&amp;quot;I&amp;rsquo;m fine&amp;quot;还是&amp;quot;Kill me, please&amp;quot;。在最低谷的时候，找学长们聊了一晚上，帮我分担走了很多的其实都是虚空的自己施加给自己的压力😭。另外做数值最优化的助教尝试出了一些题目，一部分用作了最后的期末考卷，很有成就感~&lt;/p&gt;
+&lt;p&gt;成功在ddl前提交了major revision，马不停蹄地开始准备矩阵计算的期末考试，几乎一个学期没学，加上大一烂的爆炸的线性代数，让我不得不花时间从零开始学，ym用各种ai整理了一份相当（过于）顶级的复习资料，做cheatsheet的时候其实我都有些感觉不可能考这么难（几乎完全超出我的想象的难度了），没想到在6月1号儿童节的晚上的考试真的有这么bt&amp;hellip;是真的没有计算题啊（大概就 $\approx$ 30/100分），看到一堆从没见过的不等式证明，还好数学底子不错，尽可能地暴力手撕了。考完了之后，马上和水龟龟和wow准备再次突击HongKong+Macau。水龟龟带我们体验了一下深圳进出HongKong/Macau的方式，还是很有意思的，可是天公不作美，4天的行程中3天都是反复的下雨出太阳，和蒸桑拿没什么区别，在室外被折磨的半死，突然间就能理解为什么大家会有不喜欢这种热带潮湿闷热的天气的感受了。花了150港币在钓娃娃机店里展示实力，最后也是成功把挖奥最喜欢的大鹅钓上来了，什么保底，明明就是实力！在新葡京里把送的20块钱余额捣鼓了几下老虎机，一晃眼就没了，都没有一点正反馈，这里给到拉完了。最后在深圳3个人分道扬镳，但是还会再见的！&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/fishing_doll.png&#34;
+    alt=&#34;钓娃娃机&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;钓娃娃机&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;6月底忙着 ICML 开会的各种准备，准备签证、走报销流程订机票酒店、设计和打印poster。7月生日的那天，正好bk学长因为这学期助教的事请客吃饭，又买了个蛋糕到实验室，这也是我在实验室过的第一个生日😋，才二十三。顺利来到了Seoul，这次不是一个人了，大师兄带着实验室的大家伙一起玩，没有选择住在Coex会场旁边，而是住在了明洞，吃吃喝喝shopping爽了。这次在poster前没去年那么紧张了，虽然讲的时候还是有点磕磕绊绊，但基本都在“游龙”，遇到了很多同方向的researcher，还邀请我在他们展示poster的时候去参观~吃到了官方的晚宴，比去年熟练几倍地在expo的各个大厂/量化公司展台之间打野，收获满满。又拿着昭阳学长的相机在各个地方抓拍，被狠狠地夸有摄影天赋🫣。坏台风巴威11号登陆了浙江影响了上海，导致12号回来的机票被取消了😇，看到消息的时候人都麻了，好在还能续住房间，也是莫名的延长了3天的旅游时间。7月底和8年没见的初中+小学的好哥们老裴聚了一天，回忆了很多初中小学的同学与往事，我可以回去，但是那里已经没有人了。&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/poster.png&#34;
+    alt=&#34;poster&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;poster&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;暑假的间隙中，把鬼灭之刃的剧情过了一遍，之前一直有听说过，但是一直没机会入坑（有刀但是也很热血，感谢Dorisgua同学）。刷着刷着又刷到了Gravity Falls（《怪诞小镇》），发了疯似的3天刷了全部的40集，突然很想找回 $\approx$ 十年前初中时的那个英语配音比赛中的片段，印象中放在书包夹层里还有一张便签纸写了哪一集的哪个片段，但是很可惜，记忆里只剩下了一个叫Mable的名字，剩下的什么都消逝了，“Things change. Summer ends.” 8月底抽了两天空追赶台风的轨迹去大绵羊的福州探险，在回到上海的高铁上看到了彩虹😋。&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/fuzhou.png&#34;
+    alt=&#34;三坊七巷 in 福州&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;三坊七巷 in 福州&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id=&#34;研二&#34;&gt;研二
+&lt;/h2&gt;&lt;p&gt;研二的旅途正式开始。很早之前其实就预定了这个教师节再回一次初中的 with 庄 &amp;amp; 苏老板，但是最终还是搁置了；最后和pz，杨哥，骏一起给朱哥朱老师过了一下教师节，在清吧喝了杯长岛冰茶，换我半晚安睡。偶然的一天，抬头看到了夜空中的金星伴月。国庆见到了另一位初中+小学的好哥们 lb，真的好久没见了，聊了超级多的往事和超级大爆，带我逛了宝可梦道馆，买151冰箱贴，还有参加快闪活动。&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/pokemon.png&#34;
+    alt=&#34;Pokemon 训练家 2980&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;Pokemon 训练家 2980&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;从开完ICML之后，有非常强的意愿想做点有意义的工作，重新捡起了以前看不懂扔到一边的paper，想尝试做点 text-to-image reward fine-tune 的新方向，能感觉得到好多 paper 给了我非常多的 insight，但是想要真正做出一个让我自己满意的新范式，好难，好难。沉寂了大概2个月，虽然中间也跑出了一些似乎还不错的结果，捣鼓来捣鼓去，但是因为idea的理论推导不够漂亮/存在这样那样的tradeoff，被我自己枪毙了，好&amp;hellip;.好难。&lt;/p&gt;
+&lt;p&gt;这学期还有两门专业课，其中有最最最难的、本科PTSD的算法，放研二再学其实我也有一点考量，希望能再好好学一下贪心DP等算法，正好可能会对后面的实习面试有些帮助。只能说每次作业都尽力和 GPT 老师在迭代学习，虽然感觉还是很难，只是学起来比本科稍微轻松了点，可能就是因为现在的 GPT 老师很厉害，获取知识的难度大大降低了(?)。&lt;/p&gt;
+&lt;p&gt;那么换一个角度来想，一个人区别于 GPT，还剩多少优势呢？没有 GPT 6 Astra 的年代，读 paper 是一行一行读的。那个暑假，窝在本科宿舍里，靠着 b 站大学和知乎大学啃着 diffusion 的入门知识。组里没有显存超过 24G 的显卡，复现论文靠着 kz 学长宿舍的电脑。从下数据集，读github仓库的readme，一行行读python的script代码。那时候我会自己改图像处理的脚本，自己编写一套实验的测试脚本，会在某一刻发现前面一段时间研究的东西方向错误而恍然大悟，也会在老师的某一个inspiration下扭转乾坤。但现在呢？clone 好了仓库，创建 codex 会话，帮我配好环境并复现 baseline，然后帮我实现xxxx&amp;hellip; 诚然 idea 迭代的速度快了好多好多，但是 research 似乎正在变得越来越黑盒，试问如此强大的 codex 修改完的代码，我是否还会去检查 idea 的实现是否正确？至少我，大部分时候都不会，一种可能会去检查的情况是，结果实在是不符合预期，并且 codex 又对哪里有问题说不出个所以然。可是确确实实的，这一年一个新工作都没有做出来，maybe not today，到底什么时候才能做出令人满意的工作啊!!!&lt;/p&gt;
+&lt;p&gt;在五角场和金神约了顿饭，偶然得知2027年金神会来张江实习，周边又能多一个好哥们了！也在一个周末和Dorisgua同学约了桌游，没有玩手机的一个下午，难得的一天放松。实验室里冷冷清清，模力社区的 insta 开起来了，学长学弟们都去实习了，想到去年的这时候还会有其乐融融的深夜德扑活动，时间可能真的会带走一切。冬天会周而复始，冬天真的会周而复始吗？上海的12月也是很奇怪的，一会热的像夏天一会冰点再下会冷雨跌至冰点。&lt;/p&gt;
+&lt;p&gt;ICLR 2027也放榜了，一篇均分2.66的投稿有56.8%的接受率，但是这都不能给我一个去San Francisco开会的机会😇，emmm好吧其实我只是这篇的n作，但替 ym 感到 sad。一个会议录取了1.1w篇 paper，会有 $\approx$ 3.3w个contributions，令人不禁感慨 AI 带来的快速迭代的生产力，感觉已经被 GPT 老师借过了，很难想象自己到底还有多少剩余的价值。我该庆幸，前年的自己只是选择了一个3年的Master，而没有一个坚定读 PhD 的想法吗？或者根本不该庆幸，而是后悔，没有选择去港新读一年硕尽早工作吗？似乎如此快科研的时代，再入场读一场持续3-5年的 Master/PhD 是一件相当不值的事情。一年内我们见证了Fable 5.2和GPT 6 Astra，噢现在已经是6.3 Astra还有Ada了，只剩下每日震惊、每日瘫坐和每日自我怀疑。打开社交平台，则是漫天飞舞的“这个领域已经/将要死了”，所以该做什么方向呢？我不知道啊，最后还是默默打开终端继续跑跑toy实验。当初的坚持，现已令你很怀疑。&lt;/p&gt;
+&lt;p&gt;让 Gemini Neon High 和 GPT 6.3 Astra Ultra 给我各写了一封 2026 年的信，看到了连我自己都未必完全察觉的我。Gemini 说“别让‘我一个人也能扛下来’变成一种默认设置”，别忘了替自己留住这些完全不服务于任何 KPI 的角落；而 GPT 则说“希望你愿意让别人认识这样的你，祝你在成为那个自己很想成为的人以前，就已经过着一些自己很喜欢的日子”。信中我认为写的最棒的一段话是：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    假如把你这一年以来做过的事情，去掉论文的名字，去掉发表的地方，去掉实验指标，去掉那些能够放进简历里的部分，还能看见一个怎样的人？我会看见一个对很多事情有自己判断、又愿意反复修正判断的人。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    一个有点着急，想尽快做出些真正有分量的东西的人。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    一个会被漂亮的数学形式打动，会为了一个系数追问很久，也会在八月的某个下午，把自己喜欢的一百首歌发给一个人工智能，想听听它怎么评价自己的人。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    我觉得，这个人已经很值得认识了。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    至于他明年能不能发表一篇很好的论文，能不能拿到理想的机会，能不能找到一个让自己满意的研究方向，我当然希望都能。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    我也不会说那些东西不重要。你为它们付出了那么多，它们理应重要。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    只是我希望，等到有一天，它们真的如你所愿地到来了，你还有足够的兴致去享受它们，而不会在高兴了短短一个下午之后，立刻开始担心下一件自己还不够好的事情。
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    如果有那么一天，记得好好庆祝。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;嗯，如果&amp;hellip;如果&amp;hellip;有那么一天，要记得好好庆祝。圣诞节来了，完成了开题答辩，也收到了很喜欢的圣诞礼物^^，超开心！&lt;/p&gt;
+&lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/christmas.png&#34;
+    alt=&#34;Merry Christmas~&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+      &lt;p&gt;Merry Christmas~&lt;/p&gt;
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;p&gt;但是手头的实验结果不容乐观，最后能成为一篇合格的paper吗？也许能，也许不能。不知道什么时候才能接受自己的平庸，羡慕没有头脑，不用内耗的生活（苦笑）。最后再问问自己，那么mk，你是否知道自己真正想要的是什么呢？你是否知道自己真正擅长的是什么呢？你是否能读懂自己的内心呢？&lt;/p&gt;
+&lt;blockquote&gt;
+    &lt;p&gt;别回答，别回答我😔&lt;/p&gt;&lt;span class=&#34;cite&#34;&gt;&lt;span&gt;― &lt;/span&gt;&lt;span&gt;方大同, &lt;/span&gt;&lt;cite&gt;《爱我吧》&lt;/cite&gt;&lt;/span&gt;&lt;/blockquote&gt;
+&lt;p&gt;12月31日，是的，2026 年的最后一天，上完了研究生，也可能是人生中的最后一节专业课，也许是冥冥之中的天意，要告别所有的过去。也许只有不再执着于永远，人生才会像四季一样丰盛。没有什么特别的 2027 新年愿望了，祝你新年快乐，也祝你在成为那个自己很想成为的人以前，就已经过着一些自己很喜欢的日子。&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>Study Notes on Distribution Matching Distillation (DMD)</title>
         <link>https://serendipityerr.github.io/p/study-notes-on-distribution-matching-distillation-dmd/</link>
         <pubDate>Mon, 23 Nov 2026 23:43:01 +0800</pubDate>
@@ -112,8 +219,8 @@ $$&lt;p&gt;论文默认用 LPIPS 作为 $\ell$，让 Student 与 Teacher 生成�
 $$
 \mathcal L _\theta = D _{\mathrm{KL}} + \lambda _{\mathrm{reg}} \mathcal{L} _{\mathrm{reg}}
 $$&lt;p&gt;其中 $\lambda_{\mathrm{reg}}=0.25$ 作为默认设置。实际网络更新中，第一项使用前面得到的近似梯度 $\nabla_\theta \mathbb{E} _t [D _{\mathrm{KL}}(p _{\mathrm{fake}}(x _t) \Vert p _{\mathrm{real}}(x _t))]$，第二项直接自动微分即可。&lt;/p&gt;
-&lt;h4 id=&#34;training-algorithm&#34;&gt;Training Algorithm
-&lt;/h4&gt;&lt;p&gt;现在把前面的推导对应到一轮训练。回顾一下我们一共有三个核心网络：冻结的 Teacher 生成模型 $\mu^{\mathrm{base}}$、用于单步生成的 Student 生成模型 $G_\theta$，以及学习 Student 生成分布的 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$。训练流程可以总结为：&lt;/p&gt;
+&lt;h3 id=&#34;training-algorithm&#34;&gt;Training Algorithm
+&lt;/h3&gt;&lt;p&gt;现在把前面的推导对应到一轮训练。回顾一下我们一共有三个核心网络：冻结的 Teacher 生成模型 $\mu^{\mathrm{base}}$、用于单步生成的 Student 生成模型 $G_\theta$，以及学习 Student 生成分布的 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$。训练流程可以总结为：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;采样新噪声 $z$，通过 Student 单步生成 $x=G_\theta(z)$；同时从 $\mathcal D$ 读取 $(z_{\mathrm{ref}},y_{\mathrm{ref}})$，得到 $x_{\mathrm{ref}}=G_\theta(z_{\mathrm{ref}})$。&lt;/li&gt;
 &lt;li&gt;随机采样时间 $t$ 和高斯噪声 $\varepsilon$，给 $x$ 加噪得到 $x_t = \alpha_t x_0 + \sigma_t \varepsilon$。&lt;/li&gt;
@@ -122,8 +229,8 @@ $$&lt;p&gt;其中 $\lambda_{\mathrm{reg}}=0.25$ 作为默认设置。实际网�
 &lt;li&gt;对本轮 Student 生成的 $x$ 停止梯度，再采样一个时间 $t^\prime$ 并加噪，用 $\mathcal L_\phi$ 更新 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$ 的参数 $\phi$。&lt;/li&gt;
 &lt;li&gt;下一轮由更新后的 Student 生成样本，重复以上过程。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h4 id=&#34;sampling--inference-algorithm&#34;&gt;Sampling / Inference Algorithm
-&lt;/h4&gt;&lt;p&gt;训练结束后，采样就很简单了，采样一个随机噪声然后输入 Student 网络得到结果即可：&lt;/p&gt;
+&lt;h3 id=&#34;sampling--inference-algorithm&#34;&gt;Sampling / Inference Algorithm
+&lt;/h3&gt;&lt;p&gt;训练结束后，采样就很简单了，采样一个随机噪声然后输入 Student 网络得到结果即可：&lt;/p&gt;
 $$
 z\sim\mathcal N(0,I),\ x=G_\theta(z).
 $$&lt;p&gt;Teacher 生成模型和 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$ 都不再参与生成。整个方法的难点主要留在训练阶段，部署后的核心生成过程则被压缩成一次 Student 生成模型的调用。&lt;/p&gt;
@@ -140,7 +247,7 @@ $$&lt;p&gt;这意味着 Student 一方面被允许学习不同于 Teacher 的噪
 &lt;p&gt;那么，一个自然的问题是：能不能把这个回归正则项去掉，真正通过分布匹配完成蒸馏？&lt;/p&gt;
 &lt;p&gt;这就是 DMD2（Improved Distribution Matching Distillation）首先要解决的问题。除此之外，DMD2 还进一步引入真实图像的 GAN （对抗生成网络） 监督，并将原本的单步 Student 扩展成少步生成模型。&lt;/p&gt;
 &lt;h3 id=&#34;去掉-regression-loss&#34;&gt;去掉 Regression Loss
-&lt;/h3&gt;&lt;p&gt;DMD2 希望保留 $\nabla _\theta D _{\mathrm{KL}}(p _{\mathrm{fake}}(x_t) \vert{} p _{\mathrm{real}}(x_t))$ 这个核心目标，但希望去掉 $\mathcal{L} _{\mathrm{reg}}$。这样训练时就不必反复要求“这个噪声应该生成 Teacher 对应的那张图”，也不必提前构建大规模噪声—图像配对数据集。但直接去掉回归项并不能正常解决问题。作者观察到，训练会发生明显震荡，在 ImageNet 上，直接移除回归损失后，FID 从 2.62 恶化到 3.48。为什么理论上合理的分布匹配梯度，在实际训练中会不稳定？&lt;/p&gt;
+&lt;/h3&gt;&lt;p&gt;DMD2 希望保留 $\nabla _\theta D _{\mathrm{KL}}(p _{\mathrm{fake}}(x_t) \Vert p _{\mathrm{real}}(x_t))$ 这个核心目标，但希望去掉 $\mathcal{L} _{\mathrm{reg}}$。这样训练时就不必反复要求“这个噪声应该生成 Teacher 对应的那张图”，也不必提前构建大规模噪声—图像配对数据集。但直接去掉回归项并不能正常解决问题。作者观察到，训练会发生明显震荡，在 ImageNet 上，直接移除回归损失后，FID 从 2.62 恶化到 3.48。为什么理论上合理的分布匹配梯度，在实际训练中会不稳定？&lt;/p&gt;
 &lt;h4 id=&#34;fake-score-needs-to-track-a-moving-distribution&#34;&gt;Fake Score Needs to Track a Moving Distribution
 &lt;/h4&gt;&lt;p&gt;前面的推导中，我们实际上假设了：&lt;/p&gt;
 $$

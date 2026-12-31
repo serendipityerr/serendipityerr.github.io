@@ -266,10 +266,10 @@
             <li><a href="#real-score由预训练-teacher-生成模型直接估计">Real Score：由预训练 Teacher 生成模型直接估计</a></li>
             <li><a href="#fake-score为-student-生成模型训练一个去噪器">Fake Score：为 Student 生成模型训练一个去噪器</a></li>
             <li><a href="#regression-loss-and-final-objective">Regression Loss and Final Objective</a></li>
-            <li><a href="#training-algorithm">Training Algorithm</a></li>
-            <li><a href="#sampling--inference-algorithm">Sampling / Inference Algorithm</a></li>
           </ol>
         </li>
+        <li><a href="#training-algorithm">Training Algorithm</a></li>
+        <li><a href="#sampling--inference-algorithm">Sampling / Inference Algorithm</a></li>
       </ol>
     </li>
     <li><a href="#dmd2">DMD2</a>
@@ -469,8 +469,8 @@ $$<p>论文默认用 LPIPS 作为 $\ell$，让 Student 与 Teacher 生成模型�
 $$
 \mathcal L _\theta = D _{\mathrm{KL}} + \lambda _{\mathrm{reg}} \mathcal{L} _{\mathrm{reg}}
 $$<p>其中 $\lambda_{\mathrm{reg}}=0.25$ 作为默认设置。实际网络更新中，第一项使用前面得到的近似梯度 $\nabla_\theta \mathbb{E} _t [D _{\mathrm{KL}}(p _{\mathrm{fake}}(x _t) \Vert p _{\mathrm{real}}(x _t))]$，第二项直接自动微分即可。</p>
-<h4 id="training-algorithm">Training Algorithm
-</h4><p>现在把前面的推导对应到一轮训练。回顾一下我们一共有三个核心网络：冻结的 Teacher 生成模型 $\mu^{\mathrm{base}}$、用于单步生成的 Student 生成模型 $G_\theta$，以及学习 Student 生成分布的 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$。训练流程可以总结为：</p>
+<h3 id="training-algorithm">Training Algorithm
+</h3><p>现在把前面的推导对应到一轮训练。回顾一下我们一共有三个核心网络：冻结的 Teacher 生成模型 $\mu^{\mathrm{base}}$、用于单步生成的 Student 生成模型 $G_\theta$，以及学习 Student 生成分布的 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$。训练流程可以总结为：</p>
 <ol>
 <li>采样新噪声 $z$，通过 Student 单步生成 $x=G_\theta(z)$；同时从 $\mathcal D$ 读取 $(z_{\mathrm{ref}},y_{\mathrm{ref}})$，得到 $x_{\mathrm{ref}}=G_\theta(z_{\mathrm{ref}})$。</li>
 <li>随机采样时间 $t$ 和高斯噪声 $\varepsilon$，给 $x$ 加噪得到 $x_t = \alpha_t x_0 + \sigma_t \varepsilon$。</li>
@@ -479,8 +479,8 @@ $$<p>其中 $\lambda_{\mathrm{reg}}=0.25$ 作为默认设置。实际网络更�
 <li>对本轮 Student 生成的 $x$ 停止梯度，再采样一个时间 $t^\prime$ 并加噪，用 $\mathcal L_\phi$ 更新 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$ 的参数 $\phi$。</li>
 <li>下一轮由更新后的 Student 生成样本，重复以上过程。</li>
 </ol>
-<h4 id="sampling--inference-algorithm">Sampling / Inference Algorithm
-</h4><p>训练结束后，采样就很简单了，采样一个随机噪声然后输入 Student 网络得到结果即可：</p>
+<h3 id="sampling--inference-algorithm">Sampling / Inference Algorithm
+</h3><p>训练结束后，采样就很简单了，采样一个随机噪声然后输入 Student 网络得到结果即可：</p>
 $$
 z\sim\mathcal N(0,I),\ x=G_\theta(z).
 $$<p>Teacher 生成模型和 fake 去噪器 $\mu^{\mathrm{fake}}_\phi$ 都不再参与生成。整个方法的难点主要留在训练阶段，部署后的核心生成过程则被压缩成一次 Student 生成模型的调用。</p>
@@ -497,7 +497,7 @@ $$<p>这意味着 Student 一方面被允许学习不同于 Teacher 的噪声到
 <p>那么，一个自然的问题是：能不能把这个回归正则项去掉，真正通过分布匹配完成蒸馏？</p>
 <p>这就是 DMD2（Improved Distribution Matching Distillation）首先要解决的问题。除此之外，DMD2 还进一步引入真实图像的 GAN （对抗生成网络） 监督，并将原本的单步 Student 扩展成少步生成模型。</p>
 <h3 id="去掉-regression-loss">去掉 Regression Loss
-</h3><p>DMD2 希望保留 $\nabla _\theta D _{\mathrm{KL}}(p _{\mathrm{fake}}(x_t) \vert{} p _{\mathrm{real}}(x_t))$ 这个核心目标，但希望去掉 $\mathcal{L} _{\mathrm{reg}}$。这样训练时就不必反复要求“这个噪声应该生成 Teacher 对应的那张图”，也不必提前构建大规模噪声—图像配对数据集。但直接去掉回归项并不能正常解决问题。作者观察到，训练会发生明显震荡，在 ImageNet 上，直接移除回归损失后，FID 从 2.62 恶化到 3.48。为什么理论上合理的分布匹配梯度，在实际训练中会不稳定？</p>
+</h3><p>DMD2 希望保留 $\nabla _\theta D _{\mathrm{KL}}(p _{\mathrm{fake}}(x_t) \Vert p _{\mathrm{real}}(x_t))$ 这个核心目标，但希望去掉 $\mathcal{L} _{\mathrm{reg}}$。这样训练时就不必反复要求“这个噪声应该生成 Teacher 对应的那张图”，也不必提前构建大规模噪声—图像配对数据集。但直接去掉回归项并不能正常解决问题。作者观察到，训练会发生明显震荡，在 ImageNet 上，直接移除回归损失后，FID 从 2.62 恶化到 3.48。为什么理论上合理的分布匹配梯度，在实际训练中会不稳定？</p>
 <h4 id="fake-score-needs-to-track-a-moving-distribution">Fake Score Needs to Track a Moving Distribution
 </h4><p>前面的推导中，我们实际上假设了：</p>
 $$
