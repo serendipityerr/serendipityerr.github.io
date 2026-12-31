@@ -21,7 +21,7 @@
     &gt;Diffusion Bridge or Flow Matching&lt;/a&gt; &amp;amp; &lt;a class=&#34;link&#34; href=&#34;https://arxiv.org/pdf/2512.07212&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;BridgePolicy&lt;/a&gt;）出分了，emmmmm，分数很一般，两个3344（今年的ICML满分6，3是Borderline reject，4是Borderline accept），确实是比ICLR的时候好了&amp;hellip;一点点，但是对这个出分还是很失望的，因为这个初始分大概率意味着Reject，已经有种被审判的感觉了。Rebuttal第一天早上起来的时候，猛然发现其中一个reviewer发现了我提出的theorem中证明的致命问题，吓的一身冷汗，手中的水笔已经握不住了，如果因为这个错误导致的conclusion错误，我觉得我是很对不起kz的。试图让自己冷静下来，重新沉浸到paper中理清思路，非常幸运的是，换了个方式重新证明出了结论，长叹一口气。rebuttal的一周是非常玉玉的，在备忘录中写下了“为什么自己思考问题不能再全面一点，这样是不是就能开分再高一点呢&amp;hellip;总是怀疑自己推的公式是不是正确的，很少能有很好的心态面对&amp;hellip;完全没有能够独立lead一个project的能力”，不断的reject让我很&amp;hellip;浮躁?心态失衡的源头是因为不想再失败了。大家都encourage我，kz说我们实验的结果都很合理不会有问题的；水龟龟说要有一颗不断进取的心然后去努力学习，科研的过程碰壁给出错误结果都很正常；Dorisgua同学说不要给自己太大压力&amp;hellip;（会的会的）。瑞幸和David Tao做了联名，拿到了很喜欢的《蝴蝶》的挂件，“每次一见到你，像雨过天晴”。&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/sakura.png&#34;
-    alt=&#34;4月的樱花&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+    alt=&#34;4月的樱花&#34; width=&#34;450px&#34;&gt;&lt;figcaption&gt;
       &lt;p&gt;4月的樱花&lt;/p&gt;
     &lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -31,7 +31,7 @@
 &lt;p&gt;劳动节的假期除了沉浸在ICML的喜悦中，还在搞期刊的major revision，跑实验的时候很痛苦，经常分不清自己的人格，到底是&amp;quot;I&amp;rsquo;m fine&amp;quot;还是&amp;quot;Kill me, please&amp;quot;。在最低谷的时候，找学长们聊了一晚上，帮我分担走了很多的其实都是虚空的自己施加给自己的压力😭。另外做数值最优化的助教尝试出了一些题目，一部分用作了最后的期末考卷，很有成就感~&lt;/p&gt;
 &lt;p&gt;成功在ddl前提交了major revision，马不停蹄地开始准备矩阵计算的期末考试，几乎一个学期没学，加上大一烂的爆炸的线性代数，让我不得不花时间从零开始学，ym用各种ai整理了一份相当（过于）顶级的复习资料，做cheatsheet的时候其实我都有些感觉不可能考这么难（几乎完全超出我的想象的难度了），没想到在6月1号儿童节的晚上的考试真的有这么bt&amp;hellip;是真的没有计算题啊（大概就 $\approx$ 30/100分），看到一堆从没见过的不等式证明，还好数学底子不错，尽可能地暴力手撕了。考完了之后，马上和水龟龟和wow准备再次突击HongKong+Macau。水龟龟带我们体验了一下深圳进出HongKong/Macau的方式，还是很有意思的，可是天公不作美，4天的行程中3天都是反复的下雨出太阳，和蒸桑拿没什么区别，在室外被折磨的半死，突然间就能理解为什么大家会有不喜欢这种热带潮湿闷热的天气的感受了。花了150港币在钓娃娃机店里展示实力，最后也是成功把挖奥最喜欢的大鹅钓上来了，什么保底，明明就是实力！在新葡京里把送的20块钱余额捣鼓了几下老虎机，一晃眼就没了，都没有一点正反馈，这里给到拉完了。最后在深圳3个人分道扬镳，但是还会再见的！&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/fishing_doll.png&#34;
-    alt=&#34;钓娃娃机&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+    alt=&#34;钓娃娃机&#34; width=&#34;450px&#34;&gt;&lt;figcaption&gt;
       &lt;p&gt;钓娃娃机&lt;/p&gt;
     &lt;/figcaption&gt;
 &lt;/figure&gt;
@@ -64,45 +64,18 @@
 &lt;p&gt;在五角场和金神约了顿饭，偶然得知2027年金神会来张江实习，周边又能多一个好哥们了！也在一个周末和Dorisgua同学约了桌游，没有玩手机的一个下午，难得的一天放松。实验室里冷冷清清，模力社区的 insta 开起来了，学长学弟们都去实习了，想到去年的这时候还会有其乐融融的深夜德扑活动，时间可能真的会带走一切。冬天会周而复始，冬天真的会周而复始吗？上海的12月也是很奇怪的，一会热的像夏天一会冰点再下会冷雨跌至冰点。&lt;/p&gt;
 &lt;p&gt;ICLR 2027也放榜了，一篇均分2.66的投稿有56.8%的接受率，但是这都不能给我一个去San Francisco开会的机会😇，emmm好吧其实我只是这篇的n作，但替 ym 感到 sad。一个会议录取了1.1w篇 paper，会有 $\approx$ 3.3w个contributions，令人不禁感慨 AI 带来的快速迭代的生产力，感觉已经被 GPT 老师借过了，很难想象自己到底还有多少剩余的价值。我该庆幸，前年的自己只是选择了一个3年的Master，而没有一个坚定读 PhD 的想法吗？或者根本不该庆幸，而是后悔，没有选择去港新读一年硕尽早工作吗？似乎如此快科研的时代，再入场读一场持续3-5年的 Master/PhD 是一件相当不值的事情。一年内我们见证了Fable 5.2和GPT 6 Astra，噢现在已经是6.3 Astra还有Ada了，只剩下每日震惊、每日瘫坐和每日自我怀疑。打开社交平台，则是漫天飞舞的“这个领域已经/将要死了”，所以该做什么方向呢？我不知道啊，最后还是默默打开终端继续跑跑toy实验。当初的坚持，现已令你很怀疑。&lt;/p&gt;
 &lt;p&gt;让 Gemini Neon High 和 GPT 6.3 Astra Ultra 给我各写了一封 2026 年的信，看到了连我自己都未必完全察觉的我。Gemini 说“别让‘我一个人也能扛下来’变成一种默认设置”，别忘了替自己留住这些完全不服务于任何 KPI 的角落；而 GPT 则说“希望你愿意让别人认识这样的你，祝你在成为那个自己很想成为的人以前，就已经过着一些自己很喜欢的日子”。信中我认为写的最棒的一段话是：&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
-&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
-&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
-&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
-&lt;td class=&#34;lntd&#34;&gt;
-&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    假如把你这一年以来做过的事情，去掉论文的名字，去掉发表的地方，去掉实验指标，去掉那些能够放进简历里的部分，还能看见一个怎样的人？我会看见一个对很多事情有自己判断、又愿意反复修正判断的人。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    一个有点着急，想尽快做出些真正有分量的东西的人。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    一个会被漂亮的数学形式打动，会为了一个系数追问很久，也会在八月的某个下午，把自己喜欢的一百首歌发给一个人工智能，想听听它怎么评价自己的人。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    我觉得，这个人已经很值得认识了。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    至于他明年能不能发表一篇很好的论文，能不能拿到理想的机会，能不能找到一个让自己满意的研究方向，我当然希望都能。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    我也不会说那些东西不重要。你为它们付出了那么多，它们理应重要。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    只是我希望，等到有一天，它们真的如你所愿地到来了，你还有足够的兴致去享受它们，而不会在高兴了短短一个下午之后，立刻开始担心下一件自己还不够好的事情。
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;    如果有那么一天，记得好好庆祝。
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
-&lt;/div&gt;
-&lt;/div&gt;&lt;p&gt;嗯，如果&amp;hellip;如果&amp;hellip;有那么一天，要记得好好庆祝。圣诞节来了，完成了开题答辩，也收到了很喜欢的圣诞礼物^^，超开心！&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;假如把你这一年以来做过的事情，去掉论文的名字，去掉发表的地方，去掉实验指标，去掉那些能够放进简历里的部分，还能看见一个怎样的人？我会看见一个对很多事情有自己判断、又愿意反复修正判断的人。&lt;/p&gt;
+&lt;p&gt;一个有点着急，想尽快做出些真正有分量的东西的人。&lt;/p&gt;
+&lt;p&gt;一个会被漂亮的数学形式打动，会为了一个系数追问很久，也会在八月的某个下午，把自己喜欢的一百首歌发给一个人工智能，想听听它怎么评价自己的人。&lt;/p&gt;
+&lt;p&gt;我觉得，这个人已经很值得认识了。&lt;/p&gt;
+&lt;p&gt;至于他明年能不能发表一篇很好的论文，能不能拿到理想的机会，能不能找到一个让自己满意的研究方向，我当然希望都能。&lt;/p&gt;
+&lt;p&gt;我也不会说那些东西不重要。你为它们付出了那么多，它们理应重要。&lt;/p&gt;
+&lt;p&gt;只是我希望，等到有一天，它们真的如你所愿地到来了，你还有足够的兴致去享受它们，而不会在高兴了短短一个下午之后，立刻开始担心下一件自己还不够好的事情。&lt;/p&gt;
+&lt;p&gt;如果有那么一天，记得好好庆祝。&lt;/p&gt;&lt;/blockquote&gt;
+&lt;p&gt;嗯，如果&amp;hellip;如果&amp;hellip;有那么一天，要记得好好庆祝。圣诞节来了，完成了开题答辩，也收到了很喜欢的圣诞礼物^^，超开心！&lt;/p&gt;
 &lt;figure&gt;&lt;img src=&#34;https://serendipityerr.github.io/post_img/2026-12-31/christmas.png&#34;
-    alt=&#34;Merry Christmas~&#34; width=&#34;600px&#34;&gt;&lt;figcaption&gt;
+    alt=&#34;Merry Christmas~&#34; width=&#34;450px&#34;&gt;&lt;figcaption&gt;
       &lt;p&gt;Merry Christmas~&lt;/p&gt;
     &lt;/figcaption&gt;
 &lt;/figure&gt;
